@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankoh Studio — Diseño de Eventos</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #7BA7BC;
+  --accent2: #7BA7BC;
+  --accent-dim: rgba(123,167,188,0.10);
+  --accent2-dim: rgba(123,167,188,0.10);
+  --accent-glow: rgba(123,167,188,0.20);
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+[data-theme="dark"] {
+  --bg:#080C10; --bg2:#0d1117; --bg3:#161b22; --bg4:#1f252d;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+  --text:#F0EEE9; --text2:#8A9299; --text3:#3A4048;
+  --nav-bg:rgba(8,12,16,0.90); --card:#0d1117;
+}
+[data-theme="light"] {
+  --bg:#F2F4F6; --bg2:#E8EAEC; --bg3:#DDE0E3; --bg4:#D0D4D8;
+  --border:rgba(0,0,0,0.07); --border2:rgba(0,0,0,0.13);
+  --text:#0E1215; --text2:#5A6470; --text3:#A8B0B8;
+  --nav-bg:rgba(242,244,246,0.90); --card:#FFFFFF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:var(--nav-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--text);text-decoration:none;}
+.nav-logo i{color:var(--accent);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.theme-btn{width:36px;height:20px;background:var(--bg3);border:1px solid var(--border2);border-radius:100px;cursor:pointer;position:relative;transition:background 0.3s;}
+.theme-btn::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);transition:transform 0.3s var(--ease);}
+[data-theme="light"] .theme-btn::after{transform:translateX(16px);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:80px 40px 60px;text-align:center;}
+
+/* Fondo sutil: líneas de rejilla */
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.5;}
+.hero-bg-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(123,167,188,0.06) 0%,transparent 65%);pointer-events:none;}
+.hero-bg-line{position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--border);}
+
+/* Contenido centrado */
+.hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:0;}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:28px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow-line{display:block;width:32px;height:1px;background:var(--accent);opacity:0.5;}
+.hero-studio{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,12vw,160px);line-height:0.92;letter-spacing:2px;color:var(--text);margin-bottom:0;}
+.hero-subtitle{font-family:'Instrument Sans',sans-serif;font-size:clamp(11px,1.5vw,13px);font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--text2);margin-top:16px;margin-bottom:56px;}
+
+/* Dos cards de navegación */
+.hero-nav-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:520px;position:relative;z-index:3;}
+.hero-nav-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 28px;background:var(--bg2);border:1px solid var(--border2);border-radius:3px;text-decoration:none;transition:background 0.25s var(--ease),border-color 0.25s,transform 0.25s var(--ease);position:relative;overflow:hidden;}
+.hero-nav-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(123,167,188,0.08) 0%,transparent 60%);opacity:0;transition:opacity 0.3s;}
+.hero-nav-card:hover{background:var(--bg3);border-color:var(--accent);transform:translateY(-3px);}
+.hero-nav-card:hover::before{opacity:1;}
+.hero-nav-card-icon{width:40px;height:40px;border:1px solid var(--border2);border-radius:2px;display:flex;align-items:center;justify-content:center;margin-bottom:4px;transition:border-color 0.25s;}
+.hero-nav-card:hover .hero-nav-card-icon{border-color:var(--accent);}
+.hero-nav-card-icon svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.5;}
+.hero-nav-card-label{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--text);}
+.hero-nav-card-sub{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);}
+.hero-nav-card-arrow{position:absolute;top:14px;right:16px;font-size:13px;color:var(--text3);transition:color 0.2s,transform 0.2s var(--ease);}
+.hero-nav-card:hover .hero-nav-card-arrow{color:var(--accent);transform:translate(2px,-2px);}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;}
+.ticker-track{display:flex;width:max-content;animation:ticker 22s linear infinite;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:var(--text2);white-space:nowrap;padding:0 32px;display:flex;align-items:center;gap:32px;}
+.ticker-item::after{content:'✦';font-size:8px;opacity:0.4;color:var(--accent);}
+
+/* CAROUSEL */
+.carousel-section{padding:48px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;}
+.carousel-header{padding:0 40px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;}
+.carousel-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text2);}
+.carousel-cta{font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:6px;transition:gap 0.2s;}
+.carousel-cta:hover{gap:10px;}
+.carousel-mask{overflow:hidden;position:relative;}
+.carousel-mask::before,.carousel-mask::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none;}
+.carousel-mask::before{left:0;background:linear-gradient(to right,var(--bg2),transparent);}
+.carousel-mask::after{right:0;background:linear-gradient(to left,var(--bg2),transparent);}
+.carousel-track{display:flex;gap:12px;width:max-content;animation:slide 36s linear infinite;}
+.carousel-track:hover{animation-play-state:paused;}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.c-item{width:148px;height:264px;border-radius:3px;background:var(--bg3);border:1px solid var(--border);flex-shrink:0;overflow:hidden;position:relative;cursor:pointer;transition:transform 0.3s var(--ease),border-color 0.2s;}
+.c-item:hover{transform:scale(1.04) translateY(-4px);border-color:var(--accent);}
+.c-item img,.c-item video{width:100%;height:100%;object-fit:cover;display:block;background:var(--bg3);}
+.c-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text3);}
+.c-ph svg{opacity:0.3;}
+.c-ph span{font-size:10px;letter-spacing:0.5px;}
+.c-label{position:absolute;bottom:0;left:0;right:0;padding:28px 12px 10px;background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);font-size:10px;color:rgba(255,255,255,0.7);font-weight:500;letter-spacing:0.5px;text-transform:uppercase;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);}
+.stat{padding:28px 32px;border-right:1px solid var(--border);transition:background 0.2s;}
+.stat:last-child{border-right:none;}
+.stat:hover{background:var(--bg2);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;letter-spacing:1px;color:var(--text);margin-bottom:4px;}
+.stat-num b{color:var(--accent);font-style:normal;}
+.stat-label{font-size:12px;color:var(--text2);font-weight:400;letter-spacing:0.5px;}
+
+/* SERVICES */
+.services-section{padding:72px 40px;}
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,64px);letter-spacing:1px;line-height:0.95;color:var(--text);margin-bottom:12px;}
+.section-title i{color:var(--accent);font-style:normal;}
+.section-sub{font-size:14px;font-weight:400;color:var(--text2);line-height:1.7;max-width:420px;margin-bottom:48px;}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.service-card{background:var(--bg);padding:40px 40px;position:relative;overflow:hidden;text-decoration:none;display:block;transition:background 0.25s;}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent-dim) 0%,transparent 55%);opacity:0;transition:opacity 0.3s;}
+.service-card:hover{background:var(--bg2);}
+.service-card:hover::before{opacity:1;}
+.service-num{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:3px;color:var(--text3);margin-bottom:28px;}
+.service-icon{width:42px;height:42px;background:var(--accent-dim);border:1px solid rgba(255,0,119,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;transition:transform 0.25s var(--ease);}
+.service-card:hover .service-icon{transform:scale(1.08);}
+.service-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;line-height:1;color:var(--text);margin-bottom:10px;}
+.service-desc{font-size:13px;color:var(--text2);line-height:1.65;font-weight:400;margin-bottom:20px;}
+.service-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.s-tag{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:var(--bg3);color:var(--text2);padding:4px 10px;border-radius:1px;border:1px solid var(--border);}
+.service-arrow{position:absolute;bottom:36px;right:36px;width:36px;height:36px;border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:16px;transition:all 0.25s var(--ease);}
+.service-card:hover .service-arrow{background:var(--accent);border-color:var(--accent);color:white;transform:rotate(45deg);}
+
+/* CONTACT */
+.contact-section{padding:72px 40px;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:48px;}
+.contact-block{background:var(--card);padding:40px 40px;}
+.contact-block-label{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);margin-bottom:20px;}
+.wa-btn{display:inline-flex;align-items:center;gap:10px;background:#1FAD54;color:#fff;font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600;padding:14px 26px;border-radius:2px;text-decoration:none;margin-bottom:16px;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(31,173,84,0.25);}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(31,173,84,0.35);}
+.contact-note{font-size:13px;color:var(--text2);line-height:1.6;}
+.social-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+.social-link{font-size:12px;font-weight:500;letter-spacing:0.5px;color:var(--text2);text-decoration:none;border:1px solid var(--border2);padding:7px 14px;border-radius:1px;display:inline-flex;align-items:center;gap:6px;transition:color 0.2s,border-color 0.2s;}
+.social-link:hover{color:var(--accent);border-color:var(--accent);}
+.payment-list{display:flex;flex-direction:column;gap:8px;}
+.pay-item{display:flex;align-items:center;gap:14px;padding:13px 16px;background:var(--bg2);border:1px solid var(--border);transition:border-color 0.2s;}
+.pay-item:hover{border-color:var(--border2);}
+.pay-logo{width:38px;height:38px;border-radius:1px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'Bebas Neue',sans-serif;letter-spacing:1px;flex-shrink:0;}
+.pl-y{background:#6C1CAE;color:#fff;}.pl-b{background:#1A4FBA;color:#fff;}.pl-p{background:#003087;color:#fff;}
+.pay-name{font-size:13px;font-weight:500;color:var(--text);}
+.pay-detail{font-size:11px;color:var(--text2);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:32px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--text);}
+.footer-logo i{color:var(--accent2);font-style:normal;}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-links a{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--text);}
+.footer-copy{font-size:11px;color:var(--text3);letter-spacing:0.5px;}
+
+/* LIGHTBOX */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.96);z-index:999;align-items:center;justify-content:center;}
+#lb-content img,#lb-content video{max-width:90vw;max-height:90vh;border-radius:2px;object-fit:contain;}
+.lb-close{position:absolute;top:20px;right:28px;background:none;border:none;color:rgba(255,255,255,0.6);font-size:28px;cursor:pointer;line-height:1;transition:color 0.2s;}
+.lb-close:hover{color:#fff;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{animation:fadeUp 0.7s var(--ease) 0.1s both;}
+.hero-studio{animation:fadeUp 0.7s var(--ease) 0.2s both;}
+.hero-subtitle{animation:fadeUp 0.7s var(--ease) 0.3s both;}
+.hero-nav-cards{animation:fadeUp 0.7s var(--ease) 0.42s both;}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}.nav-links{display:none;}
+  .hero{padding:80px 20px 60px;}
+  .hero-studio{font-size:clamp(52px,18vw,100px);}
+  .hero-nav-cards{max-width:100%;}
+  .carousel-header{padding:0 20px;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .stat{border-right:none;border-bottom:1px solid var(--border);}
+  .stat:nth-child(odd){border-right:1px solid var(--border);}
+  .services-section{padding:64px 20px;}
+  .services-grid{grid-template-columns:1fr;}
+  .service-card{padding:36px 28px;}
+  .contact-section{padding:64px 20px;}
+  .contact-grid{grid-template-columns:1fr;}
+  .contact-block{padding:36px 28px;}
+  footer{padding:28px 20px;}
+}
+
+/* SKELETON LOADERS */
+.hero-c-item.skeleton,.c-item.skeleton{background:var(--bg3);position:relative;overflow:hidden;}
+.hero-c-item.skeleton::after,.c-item.skeleton::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.04) 50%,transparent 100%);animation:shimmer 1.4s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* BOTÓN FLOTANTE WHATSAPP */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:300;width:56px;height:56px;background:#1FAD54;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(31,173,84,0.4);transition:transform 0.2s var(--ease),box-shadow 0.2s;text-decoration:none;}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(31,173,84,0.55);}
+.wa-float svg{width:28px;height:28px;fill:#fff;}
+.wa-float-pulse{position:absolute;inset:0;border-radius:50%;background:rgba(31,173,84,0.4);animation:waPulse 2s ease-out infinite;}
+@keyframes waPulse{0%{transform:scale(1);opacity:0.8;}100%{transform:scale(1.7);opacity:0;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">ANKOH<i>.</i></a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Inicio</a>
+    <a href="portafolio.html">Portafolio</a>
+    <a href="psds.html">PSDs y Cursos</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="nav-right">
+    <span id="theme-icon" style="font-size:13px;color:var(--text2);">🌙</span>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Cambiar tema"></button>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-bg">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-glow"></div>
+    <div class="hero-bg-line"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      Diseño para eventos
+      <span class="hero-eyebrow-line"></span>
+    </div>
+    <h1 class="hero-studio">ANKOH STUDIO</h1>
+    <p class="hero-subtitle">Discotecas · Eventos · DJs · Artistas</p>
+
+    <div class="hero-nav-cards">
+      <a href="portafolio.html" class="hero-nav-card">
+        <span class="hero-nav-card-arrow">↗</span>
+        <div class="hero-nav-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <span class="hero-nav-card-label">Portafolio</span>
+        <span class="hero-nav-card-sub">Ver trabajos</span>
+      </a>
+      <a href="psds.html" class="hero-nav-card">
+        <span class="hero-nav-card-arrow">↗</span>
+        <div class="hero-nav-card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <span class="hero-nav-card-label">Tienda</span>
+        <span class="hero-nav-card-sub">PSDs y Cursos</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Flyers Estáticos</span>
+    <span class="ticker-item">Motion Flyers con IA</span>
+    <span class="ticker-item">Diseño de Eventos</span>
+    <span class="ticker-item">Discotecas &amp; Artistas</span>
+    <span class="ticker-item">After Effects</span>
+    <span class="ticker-item">Photoshop</span>
+    <span class="ticker-item">Ankoh Studio</span>
+    <span class="ticker-item">Cajamarca · Perú</span>
+    <span class="ticker-item">Flyers Estáticos</span>
+    <span class="ticker-item">Motion Flyers con IA</span>
+    <span class="ticker-item">Diseño de Eventos</span>
+    <span class="ticker-item">Discotecas &amp; Artistas</span>
+    <span class="ticker-item">After Effects</span>
+    <span class="ticker-item">Photoshop</span>
+    <span class="ticker-item">Ankoh Studio</span>
+    <span class="ticker-item">Cajamarca · Perú</span>
+  </div>
+</div>
+
+<div class="carousel-section">
+  <div class="carousel-header">
+    <span class="carousel-label">Trabajos recientes</span>
+    <a href="portafolio.html" class="carousel-cta">Ver todo →</a>
+  </div>
+  <div class="carousel-mask">
+    <div class="carousel-track" id="carousel-track">
+      <div class="c-item"><div class="c-ph"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Próximamente</span></div></div>
+      <div class="c-item"><div class="c-ph"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Próximamente</span></div></div>
+      <div class="c-item"><div class="c-ph"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Próximamente</span></div></div>
+      <div class="c-item"><div class="c-ph"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Próximamente</span></div></div>
+      <div class="c-item"><div class="c-ph"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Próximamente</span></div></div>
+      <div class="c-item"><div class="c-ph"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Próximamente</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-num" data-count="50" data-suffix="+">0+</div><div class="stat-label">Proyectos entregados</div></div>
+  <div class="stat"><div class="stat-num" data-count="2" data-suffix="+">0+</div><div class="stat-label">Años de experiencia</div></div>
+  <div class="stat"><div class="stat-num" data-count="100" data-suffix="%">0%</div><div class="stat-label">Clientes satisfechos</div></div>
+  <div class="stat"><div class="stat-num" data-count="48" data-suffix="H">0H</div><div class="stat-label">Tiempo de entrega</div></div>
+</div>
+
+<section class="services-section" id="servicios">
+  <div class="section-eyebrow">Lo que hacemos</div>
+  <h2 class="section-title">SERVICIOS<i>.</i></h2>
+  <p class="section-sub">Diseño enfocado en resultados. Cada pieza está pensada para atraer audiencia y posicionar tu evento.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🎨</div>
+      <div class="service-name">FLYER ESTÁTICO</div>
+      <p class="service-desc">Diseño de alta calidad en Photoshop para redes sociales. Story, post cuadrado y variantes de color incluidas según el paquete.</p>
+      <div class="service-tags"><span class="s-tag">Photoshop</span><span class="s-tag">Story + Post</span><span class="s-tag">24-48h</span></div>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🎬</div>
+      <div class="service-name">MOTION FLYER</div>
+      <p class="service-desc">Animación desde cero en After Effects, potenciada con inteligencia artificial. El diferencial que pocos diseñadores ofrecen en la región.</p>
+      <div class="service-tags"><span class="s-tag">After Effects</span><span class="s-tag">IA</span><span class="s-tag">Animación</span></div>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">📦</div>
+      <div class="service-name">PACK SEMANAL</div>
+      <p class="service-desc">Paquete recurrente para discotecas y promotoras. Flyers semanales con identidad visual consistente y prioridad de entrega.</p>
+      <div class="service-tags"><span class="s-tag">Recurrente</span><span class="s-tag">Identidad</span><span class="s-tag">Prioridad</span></div>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">🗂️</div>
+      <div class="service-name">PSDs Y CURSOS</div>
+      <p class="service-desc">Plantillas editables para Photoshop y cursos de diseño de flyers y motion para quienes quieren aprender el oficio.</p>
+      <div class="service-tags"><span class="s-tag">Plantillas PSD</span><span class="s-tag">Cursos online</span></div>
+      <div class="service-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contacto">
+  <div class="section-eyebrow">Hablemos</div>
+  <h2 class="section-title">CONTACTO<i>.</i></h2>
+  <div class="contact-grid">
+    <div class="contact-block">
+      <div class="contact-block-label">Escríbenos</div>
+      <a href="https://wa.me/51953187190?text=Hola%2C%20quiero%20cotizar%20un%20dise%C3%B1o%20con%20Ankoh%20Studio" target="_blank" class="wa-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.07-1.35C8.47 21.51 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.69 0-3.27-.5-4.59-1.35l-.33-.2-3.01.8.82-2.97-.21-.33C3.49 14.67 3 13.38 3 12 3 7.03 7.03 3 12 3s9 4.03 9 9-4.03 9-9 9z"/></svg>
+        WhatsApp
+      </a>
+      <p class="contact-note">Respondemos en menos de 24 horas. Al escribirnos coordinamos el pago y la entrega del archivo.</p>
+      <div class="social-links">
+        <a href="https://instagram.com/ankohstudio" target="_blank" class="social-link">📸 @ankohstudio</a>
+        <span class="social-link" style="opacity:0.4;cursor:default;">🎵 TikTok pronto</span>
+      </div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-block-label">Medios de pago</div>
+      <div class="payment-list">
+        <div class="pay-item"><div class="pay-logo pl-y">Yape</div><div><div class="pay-name">Yape</div><div class="pay-detail">Pago inmediato desde la app</div></div></div>
+        <div class="pay-item"><div class="pay-logo pl-b">BCP</div><div><div class="pay-name">Transferencia BCP</div><div class="pay-detail">Número al contactar</div></div></div>
+        <div class="pay-item"><div class="pay-logo pl-p">PP</div><div><div class="pay-name">PayPal</div><div class="pay-detail">Para clientes internacionales</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">ANKOH<i style="color:var(--accent)">.</i></div>
+  <nav class="footer-links">
+    <a href="#inicio">Inicio</a>
+    <a href="portafolio.html">Portafolio</a>
+    <a href="psds.html">PSDs y Cursos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="footer-copy">© 2026 Ankoh Studio · Cajamarca, Perú</div>
+</footer>
+
+<div id="lightbox" onclick="closeLightbox()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.96);z-index:999;align-items:center;justify-content:center;">
+  <div id="lb-content" onclick="event.stopPropagation()"></div>
+  <button class="lb-close" onclick="closeLightbox()">×</button>
+</div>
+
+<script>
+const WORKER_URL = 'https://ankoh-api.studiope.workers.dev';
+function toggleTheme(){const h=document.documentElement;const dark=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',dark?'light':'dark');document.getElementById('theme-icon').textContent=dark?'☀️':'🌙';localStorage.setItem('as-theme',dark?'light':'dark');}
+const saved=localStorage.getItem('as-theme');if(saved){document.documentElement.setAttribute('data-theme',saved);document.getElementById('theme-icon').textContent=saved==='dark'?'🌙':'☀️';}
+async function loadCarousel(){try{const res=await fetch(`${WORKER_URL}/?table=Portafolio`);const data=await res.json();const track=document.getElementById('carousel-track');const records=data.records.filter(r=>r.fields['Imagen']&&r.fields['Imagen'].length>0);if(records.length===0)return;
+const shouldLoop=records.length>10;const all=shouldLoop?[...records,...records]:records;if(!shouldLoop){track.style.animation='none';}
+track.innerHTML='';all.forEach(r=>{const f=r.fields;const nombre=f['Nombre']||'';const tipo=f['Tipo']||'Flyer';const archivo=f['Imagen'][0];const url=archivo.url;const mime=archivo.type||'';const isVideo=mime.startsWith('video/')||url.match(/\.(mp4|webm|mov)/i);const item=document.createElement('div');item.className='c-item';if(isVideo){item.innerHTML=`<video autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;background:var(--bg3);display:block;"><source src="${url}" type="video/mp4"></video><div class="c-label">${tipo}</div>`;item.addEventListener('click',()=>openLightbox(url,true));}else{item.innerHTML=`<img src="${url}" alt="${nombre}" style="width:100%;height:100%;object-fit:cover;background:var(--bg3);display:block;"><div class="c-label">${tipo}</div>`;item.addEventListener('click',()=>openLightbox(url,false));}track.appendChild(item);});
+}catch(e){console.error(e);}}
+function openLightbox(url,isVideo){const lb=document.getElementById('lightbox');document.getElementById('lb-content').innerHTML=isVideo?`<video src="${url}" controls autoplay style="max-width:90vw;max-height:90vh;border-radius:2px;"></video>`:`<img src="${url}" style="max-width:90vw;max-height:90vh;border-radius:2px;object-fit:contain;">`;lb.style.display='flex';}
+function closeLightbox(){document.getElementById('lightbox').style.display='none';document.getElementById('lb-content').innerHTML='';}
+
+loadCarousel();
+
+// Contadores animados al entrar en viewport
+(function initCounters(){
+  const nums=document.querySelectorAll('.stat-num[data-count]');
+  if(!nums.length) return;
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      const el=entry.target;
+      const target=parseInt(el.dataset.count);
+      const suffix=el.dataset.suffix||'';
+      const duration=1200;
+      const start=performance.now();
+      function tick(now){
+        const p=Math.min((now-start)/duration,1);
+        const ease=1-Math.pow(1-p,3);
+        el.innerHTML=Math.round(ease*target)+'<b>'+suffix+'</b>';
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      obs.unobserve(el);
+    });
+  },{threshold:0.5});
+  nums.forEach(n=>obs.observe(n));
+})();
+</script>
+
+<a href="https://wa.me/51953187190?text=Hola%2C%20quiero%20cotizar%20un%20dise%C3%B1o%20con%20Ankoh%20Studio" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <span class="wa-float-pulse"></span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.07-1.35C8.47 21.51 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.69 0-3.27-.5-4.59-1.35l-.33-.2-3.01.8.82-2.97-.21-.33C3.49 14.67 3 13.38 3 12 3 7.03 7.03 3 12 3s9 4.03 9 9-4.03 9-9 9z"/></svg>
+</a>
+</body>
+</html>

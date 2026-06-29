@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSDs y Cursos — Ankoh Studio</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#7BA7BC;--accent2:#7BA7BC;--accent-dim:rgba(123,167,188,0.10);--accent-glow:rgba(123,167,188,0.20);--ease:cubic-bezier(0.16,1,0.3,1);}
+[data-theme="dark"]{--bg:#080C10;--bg2:#0d1117;--bg3:#161b22;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#F0EEE9;--text2:#8A9299;--text3:#3A4048;--nav-bg:rgba(8,12,16,0.90);--card:#0d1117;}
+[data-theme="light"]{--bg:#F2F4F6;--bg2:#E8EAEC;--bg3:#DDE0E3;--border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.13);--text:#0E1215;--text2:#5A6470;--text3:#A8B0B8;--nav-bg:rgba(242,244,246,0.90);--card:#FFFFFF;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:var(--nav-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--text);text-decoration:none;}
+.nav-logo i{color:var(--accent);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.theme-btn{width:36px;height:20px;background:var(--bg3);border:1px solid var(--border2);border-radius:100px;cursor:pointer;position:relative;transition:background 0.3s;}
+.theme-btn::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);transition:transform 0.3s var(--ease);}
+[data-theme="light"] .theme-btn::after{transform:translateX(16px);}
+.page-header{position:relative;z-index:1;padding:80px 40px 40px;border-bottom:1px solid var(--border);overflow:hidden;}
+.page-header-bg{position:absolute;top:-150px;right:-150px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(123,167,188,0.05) 0%,transparent 65%);pointer-events:none;}
+.page-header-bg2{position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(123,167,188,0.03) 0%,transparent 65%);pointer-events:none;}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text2);text-decoration:none;margin-bottom:36px;transition:color 0.2s;}
+.back-link:hover{color:var(--accent);}
+.page-eyebrow{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,80px);letter-spacing:1px;line-height:0.9;color:var(--text);margin-bottom:16px;}
+.page-title i{color:var(--accent);font-style:normal;}
+.page-subtitle{font-size:15px;font-weight:400;color:var(--text2);line-height:1.7;max-width:480px;}
+.filter-bar{position:sticky;top:60px;z-index:100;display:flex;padding:0 40px;background:var(--bg);border-bottom:1px solid var(--border);}
+.filter-btn{font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);padding:18px 24px;background:transparent;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s;margin-bottom:-1px;display:flex;align-items:center;gap:8px;}
+.filter-btn:hover{color:var(--text);}
+.filter-btn.active{color:var(--text);border-bottom-color:var(--accent);}
+.filter-count{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--bg3);font-size:10px;color:var(--text2);}
+.filter-btn.active .filter-count{background:var(--accent-dim);color:var(--accent);}
+.products-section{padding:36px 40px;position:relative;z-index:1;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+.product-card{background:var(--bg3);border-radius:2px;overflow:hidden;position:relative;aspect-ratio:9/16;cursor:pointer;border:1px solid var(--border);transition:transform 0.3s var(--ease),border-color 0.2s;animation:fadeUp 0.4s var(--ease) both;}
+.product-card:hover{transform:translateY(-5px) scale(1.01);border-color:rgba(123,167,188,0.40);}
+.product-card img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.5s var(--ease);position:absolute;inset:0;}
+.product-card:hover img{transform:scale(1.04);}
+.product-img-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--text3);}
+.product-img-ph svg{opacity:0.2;}
+.product-img-ph span{font-size:10px;letter-spacing:0.5px;}
+.product-badge{position:absolute;top:12px;left:12px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:1px;z-index:3;}
+.badge-psd{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(123,167,188,0.30);}
+.badge-curso{background:rgba(123,167,188,0.12);color:var(--accent);border:1px solid rgba(123,167,188,0.25);}
+.product-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.3) 45%,transparent 70%);z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;}
+.product-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.5px;line-height:1;color:#fff;margin-bottom:6px;}
+.product-desc{font-size:11px;font-weight:400;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:10px;}
+.product-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;}
+.p-tag{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);padding:3px 8px;border-radius:1px;border:1px solid rgba(255,255,255,0.15);}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.product-price{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:#fff;line-height:1;}
+.product-price sup{font-size:13px;font-family:'Instrument Sans',sans-serif;font-weight:500;color:rgba(255,255,255,0.6);vertical-align:super;margin-right:2px;}
+.buy-btn{display:inline-flex;align-items:center;gap:6px;background:#1FAD54;color:#fff;font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.5px;padding:8px 14px;border-radius:1px;text-decoration:none;white-space:nowrap;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 3px 14px rgba(31,173,84,0.3);}
+.buy-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(31,173,84,0.4);}
+.empty-state{padding:80px 40px;text-align:center;color:var(--text3);}
+.empty-state p{font-size:13px;margin-top:10px;}
+.loading{padding:60px 40px;text-align:center;color:var(--text3);font-size:13px;letter-spacing:1px;}
+.contact-section{padding:80px 40px;}
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);letter-spacing:1px;line-height:0.9;color:var(--text);margin-bottom:52px;}
+.section-title i{color:var(--accent);font-style:normal;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+.contact-block{background:var(--card);padding:44px 40px;}
+.contact-block-label{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);margin-bottom:24px;}
+.contact-note{font-size:13px;color:var(--text2);line-height:1.6;margin-top:12px;}
+.social-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+.social-link{font-size:12px;font-weight:500;letter-spacing:0.5px;color:var(--text2);text-decoration:none;border:1px solid var(--border2);padding:7px 14px;border-radius:1px;display:inline-flex;align-items:center;gap:6px;transition:color 0.2s,border-color 0.2s;}
+.social-link:hover{color:var(--accent2);border-color:var(--accent);}
+.payment-list{display:flex;flex-direction:column;gap:8px;}
+.pay-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);transition:border-color 0.2s;}
+.pay-item:hover{border-color:var(--border2);}
+.pay-logo{width:36px;height:36px;border-radius:1px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;font-family:'Bebas Neue',sans-serif;letter-spacing:1px;flex-shrink:0;}
+.pl-y{background:#6C1CAE;color:#fff;}.pl-b{background:#1A4FBA;color:#fff;}.pl-p{background:#003087;color:#fff;}
+.pay-name{font-size:13px;font-weight:500;color:var(--text);}.pay-detail{font-size:11px;color:var(--text2);}
+footer{border-top:1px solid var(--border);padding:32px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--text);}
+.footer-logo i{color:var(--accent);font-style:normal;}
+.footer-copy{font-size:11px;color:var(--text3);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* Entrada de página */
+.back-link{animation:fadeUp 0.5s var(--ease) 0.05s both;}
+.page-eyebrow{animation:fadeUp 0.5s var(--ease) 0.1s both;}
+.page-title{animation:fadeUp 0.6s var(--ease) 0.15s both;}
+.page-subtitle{animation:fadeUp 0.6s var(--ease) 0.22s both;}
+.filter-bar{animation:fadeUp 0.5s var(--ease) 0.28s both;}
+
+/* Tarjetas con stagger */
+.product-card{opacity:0;transform:translateY(24px);transition:opacity 0.5s var(--ease),transform 0.5s var(--ease),border-color 0.2s;}
+.product-card.visible{opacity:1;transform:translateY(0);}
+.product-card:hover{transform:translateY(-5px) scale(1.01) !important;border-color:rgba(123,167,188,0.40);}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.6s var(--ease),transform 0.6s var(--ease);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){nav{padding:0 20px;}.nav-links{display:none;}.page-header{padding:90px 20px 48px;}.filter-bar{padding:0 20px;}.products-section{padding:36px 20px;}.products-grid{grid-template-columns:1fr;}.product-footer{flex-direction:column;align-items:flex-start;}.buy-btn{width:100%;justify-content:center;}.contact-section{padding:60px 20px;}.contact-grid{grid-template-columns:1fr;}.contact-block{padding:32px 24px;}footer{padding:24px 20px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">ANKOH<i>.</i></a>
+  <div class="nav-links">
+    <a href="index.html">Inicio</a>
+    <a href="portafolio.html">Portafolio</a>
+    <a href="psds.html" class="active">PSDs y Cursos</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="nav-right">
+    <span id="theme-icon" style="font-size:13px;color:var(--text2);">🌙</span>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Cambiar tema"></button>
+  </div>
+</nav>
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-bg2"></div>
+  <a href="index.html" class="back-link">← Volver</a>
+  <div class="page-eyebrow">Recursos y formación</div>
+  <h1 class="page-title">PSDs Y<br><i>CURSOS</i></h1>
+  <p class="page-subtitle">Plantillas editables y cursos para diseñadores que quieren dominar el diseño de eventos desde cero.</p>
+</div>
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterProducts('todos',this)">Todos <span class="filter-count" id="count-todos">0</span></button>
+  <button class="filter-btn" onclick="filterProducts('psd',this)">PSDs Venta<span class="filter-count" id="count-psd">0</span></button>
+  <button class="filter-btn" onclick="filterProducts('curso',this)">Cursos <span class="filter-count" id="count-curso">0</span></button>
+</div>
+<div class="products-section">
+  <div class="products-grid" id="products-grid"><div class="loading">Cargando productos...</div></div>
+</div>
+<div style="height:1px;background:var(--border);margin:0 40px;"></div>
+<div class="contact-section reveal" id="contacto">
+  <div class="section-eyebrow">¿Tienes dudas?</div>
+  <h2 class="section-title">CONTAC<i>TO</i></h2>
+  <div class="contact-grid">
+    <div class="contact-block">
+      <div class="contact-block-label">Síguenos</div>
+      <div class="social-links">
+        <a href="https://instagram.com/ankohstudio" target="_blank" class="social-link">📸 @ankohstudio</a>
+        <span class="social-link" style="opacity:0.4;cursor:default;">🎵 TikTok próximamente</span>
+      </div>
+      <p class="contact-note">Al hacer clic en "Comprar" te contactamos por WhatsApp para coordinar el pago y envío del archivo.</p>
+    </div>
+    <div class="contact-block">
+      <div class="contact-block-label">Medios de pago</div>
+      <div class="payment-list">
+        <div class="pay-item"><div class="pay-logo pl-y">Yape</div><div><div class="pay-name">Yape</div><div class="pay-detail">Pago inmediato desde la app</div></div></div>
+        <div class="pay-item"><div class="pay-logo pl-b">BCP</div><div><div class="pay-name">Transferencia BCP</div><div class="pay-detail">Número al contactar</div></div></div>
+        <div class="pay-item"><div class="pay-logo pl-p">PP</div><div><div class="pay-name">PayPal</div><div class="pay-detail">Para clientes internacionales</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">ANKOH<i>.</i></div>
+  <div class="footer-copy">© 2026 Ankoh Studio · Cajamarca, Perú</div>
+</footer>
+<script>
+const WORKER_URL='https://ankoh-api.studiope.workers.dev';
+
+function toggleTheme(){const h=document.documentElement;const dark=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',dark?'light':'dark');document.getElementById('theme-icon').textContent=dark?'☀️':'🌙';localStorage.setItem('as-theme',dark?'light':'dark');}
+const saved=localStorage.getItem('as-theme');if(saved){document.documentElement.setAttribute('data-theme',saved);document.getElementById('theme-icon').textContent=saved==='dark'?'🌙':'☀️';}
+
+let allProducts=[];
+
+// Convierte un record de Airtable al formato interno que usa renderProducts
+function recordToProduct(record){
+  const f=record.fields;
+  const tipo=(f['Tipo']||'psd').toLowerCase(); // "psd" o "curso"
+  const tags=Array.isArray(f['Tags'])?f['Tags']:(f['Tags']?f['Tags'].split(',').map(t=>t.trim()):[]);
+  const imagen=f['Imagen']&&f['Imagen'].length>0?f['Imagen'][0].url:'';
+  const precio=f['Precio']||0;
+  const nombre=f['Nombre']||'Sin título';
+  const msg=f['WhatsApp']||`Hola, quiero comprar ${nombre} (S/ ${precio})`;
+  return{id:record.id,tipo,nombre,descripcion:f['Descripción']||'',precio,moneda:'S/',imagen,tags,whatsapp_msg:msg};
+}
+
+async function loadProducts(){
+  try{
+    const res=await fetch(`${WORKER_URL}/?table=Productos&sort[0][field]=Orden&sort[0][direction]=asc`);
+    if(!res.ok)throw new Error('Airtable error '+res.status);
+    const data=await res.json();
+    allProducts=data.records.map(recordToProduct);
+    updateCounts();
+    renderProducts('todos');
+  }catch(e){
+    console.error(e);
+    document.getElementById('products-grid').innerHTML='<div class="empty-state"><p>No se pudieron cargar los productos.</p></div>';
+  }
+}
+
+function updateCounts(){document.getElementById('count-todos').textContent=allProducts.length;document.getElementById('count-psd').textContent=allProducts.filter(p=>p.tipo==='psd').length;document.getElementById('count-curso').textContent=allProducts.filter(p=>p.tipo==='curso').length;}
+function revealCards(){
+  document.querySelectorAll('.product-card').forEach((card,i)=>{
+    setTimeout(()=>card.classList.add('visible'),i*70);
+  });
+}
+
+function initScrollReveal(){
+  const els=document.querySelectorAll('.reveal');
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
+}
+
+function filterProducts(tipo,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(tipo);
+  setTimeout(revealCards,30);
+}
+function renderProducts(tipo){const grid=document.getElementById('products-grid');const filtered=tipo==='todos'?allProducts:allProducts.filter(p=>p.tipo===tipo);if(filtered.length===0){grid.innerHTML='<div class="empty-state"><p>No hay productos en esta categoría todavía.</p></div>';return;}
+grid.innerHTML=filtered.map((p,i)=>`
+<div class="product-card" style="animation-delay:${i*0.05}s">
+  ${p.imagen?`<img src="${p.imagen}" alt="${p.nombre}">`:`<div class="product-img-ph">${p.tipo==='psd'?`<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`:`<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`}<span>Imagen próximamente</span></div>`}
+  <div class="product-badge ${p.tipo==='psd'?'badge-psd':'badge-curso'}">${p.tipo==='psd'?'PSD':'Curso'}</div>
+  <div class="product-overlay">
+    <div class="product-name">${p.nombre}</div>
+    <div class="product-desc">${p.descripcion}</div>
+    <div class="product-tags">${p.tags.map(t=>`<span class="p-tag">${t}</span>`).join('')}</div>
+    <div class="product-footer">
+      <div class="product-price"><sup>${p.moneda}</sup>${p.precio}</div>
+      <a href="https://wa.me/51953187190?text=${encodeURIComponent(p.whatsapp_msg)}" target="_blank" class="buy-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.07-1.35C8.47 21.51 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.69 0-3.27-.5-4.59-1.35l-.33-.2-3.01.8.82-2.97-.21-.33C3.49 14.67 3 13.38 3 12 3 7.03 7.03 3 12 3s9 4.03 9 9-4.03 9-9 9z"/></svg>
+        Comprar
+      </a>
+    </div>
+  </div>
+</div>`).join('');}
+loadProducts().then(()=>{
+  setTimeout(revealCards,30);
+  initScrollReveal();
+  document.getElementById('products-grid').scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
+</body>
+</html>

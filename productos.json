@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "tipo": "psd",
+    "nombre": "PSD Flyer Neon Nights",
+    "descripcion": "Plantilla editable para eventos nocturnos con estética neón. Incluye versión story y post cuadrado.",
+    "precio": 25,
+    "moneda": "S/",
+    "imagen": "",
+    "tags": ["Photoshop", "Editable", "Story + Post"],
+    "whatsapp_msg": "Hola, quiero comprar el PSD Flyer Neon Nights (S/ 25)"
+  },
+  {
+    "id": 2,
+    "tipo": "psd",
+    "nombre": "PSD Pack Discoteca",
+    "descripcion": "Pack de 3 plantillas para discotecas: entrada, evento especial y cierre de temporada. Fácil de editar.",
+    "precio": 55,
+    "moneda": "S/",
+    "imagen": "",
+    "tags": ["Photoshop", "Pack x3", "Discoteca"],
+    "whatsapp_msg": "Hola, quiero comprar el PSD Pack Discoteca (S/ 55)"
+  },
+  {
+    "id": 3,
+    "tipo": "curso",
+    "nombre": "Curso Flyer de Eventos",
+    "descripcion": "Aprende a crear flyers profesionales para eventos desde cero en Photoshop. Incluye recursos y plantillas.",
+    "precio": 89,
+    "moneda": "S/",
+    "imagen": "",
+    "tags": ["Photoshop", "Desde cero", "Recursos incluidos"],
+    "whatsapp_msg": "Hola, quiero comprar el Curso Flyer de Eventos (S/ 89)"
+  },
+  {
+    "id": 4,
+    "tipo": "curso",
+    "nombre": "Curso Motion Flyer con IA",
+    "descripcion": "Crea motion flyers animados con inteligencia artificial y After Effects. El diferencial que pocos diseñadores tienen.",
+    "precio": 129,
+    "moneda": "S/",
+    "imagen": "",
+    "tags": ["After Effects", "IA", "Animación"],
+    "whatsapp_msg": "Hola, quiero comprar el Curso Motion Flyer con IA (S/ 129)"
+  }
+]
